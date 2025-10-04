@@ -1,0 +1,11 @@
+# Dependencies
+node_modules
+
+# Archivos temporales
+ai.txt
+top_output_user.txt
+
+# Configuración local y datos sensibles
+.claude/
+.env
+usuarios.json

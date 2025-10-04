@@ -1,0 +1,14 @@
+{
+  "1": {
+    "nombre": "Nombre Alumno 1",
+    "codigo": "codigo1"
+  },
+  "2": {
+    "nombre": "Nombre Alumno 2",
+    "codigo": "codigo2"
+  },
+  "3": {
+    "nombre": "Nombre Alumno 3",
+    "codigo": "codigo3"
+  }
+}

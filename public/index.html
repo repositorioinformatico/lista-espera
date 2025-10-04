@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Espera</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .estudiante-item {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .boton-atender {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: none;
+        }
+        .profesor-activo .boton-atender {
+            display: inline-block;
+        }
+        #loginForm {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        #botonLogin {
+            margin-top: 20px; 
+            display: block;   
+        }
+        select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content input {
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 200px;
+}
+    </style>
+</head>
+<body>
+    <h1>Lista de Espera</h1>
+
+    <!-- Formulario para añadir estudiantes -->
+    <div id="formEstudiante">
+      <select id="nombreEstudiante" autofocus>
+    <option value="">Selecciona tu nombre</option>
+    <option value="1">Noelia</option>
+    <option value="2">Jesús</option>
+    <option value="3">Yaroslav</option>
+    <option value="4">JuanMi</option>
+    <option value="5">Andrea</option>
+    <option value="6">Yoel</option>
+    <option value="7">Sara</option>
+    <option value="8">Lucas G.</option>
+    <option value="9">Esther</option>
+    <option value="10">Mario</option>
+    <option value="11">Daria</option>
+    <option value="12">Yon</option>
+    <option value="13">Óscar</option>
+    <option value="14">Iván</option>
+    <option value="15">Izan</option>
+    <option value="16">Alejandro</option>
+    <option value="17">Kimberly</option>
+    <option value="18">Jaime</option>
+    <option value="19">Lucas R.</option>
+    <option value="20">Martin</option>
+    <option value="21">Ruben</option>
+    <option value="22">Mark</option>
+</select>
+        <button onclick="agregarEstudiante()">Apuntarme</button>
+    </div>
+
+    <!-- Lista de estudiantes -->
+    <div id="listaEspera"></div>
+
+    <!-- Formulario de Login -->
+    <div style="margin-top: 20px">
+      <button onclick="toggleLoginForm()" id="botonLogin">Acceso Profesor</button>
+    </div>
+
+
+    <div id="loginForm" style="display: none;">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button onclick="login()">Acceder</button>
+    </div>
+
+    <div id="codigoModal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>Introduce tu código personal</h3>
+        <input type="password" id="codigoPersonal" placeholder="Tu código">
+    </div>
+</div>
+    <script>
+        // Estado global
+        let profesorToken = null;
+
+        // Función para obtener y mostrar la lista
+        async function actualizarLista() {
+            try {
+                const response = await fetch('/api/lista');
+                const lista = await response.json();
+                mostrarLista(lista);
+            } catch (error) {
+                console.error('Error al obtener la lista:', error);
+            }
+        }
+
+        // Función para mostrar la lista en el DOM
+        function mostrarLista(lista) {
+            const listaElement = document.getElementById('listaEspera');
+            listaElement.innerHTML = '';
+            
+            lista.forEach(estudiante => {
+                const item = document.createElement('div');
+                item.className = 'estudiante-item';
+                item.innerHTML = `
+                    <span>${estudiante.nombre} (${estudiante.tiempo})</span>
+                    <button 
+                        class="boton-atender" 
+                        onclick="atenderEstudiante(${estudiante.id})">
+                        Atendido
+                    </button>
+                `;
+                listaElement.appendChild(item);
+            });
+        }
+
+
+
+
+
+
+
+
+
+
+
+async function agregarEstudiante() {
+    const nombreInput = document.getElementById('nombreEstudiante');
+    const nombre = nombreInput.value.trim();
+    
+    if (!nombre) return;
+
+    // Mostrar el modal
+    const modal = document.getElementById('codigoModal');
+    const codigoInput = document.getElementById('codigoPersonal');
+    modal.style.display = 'flex';
+    codigoInput.value = '';
+    codigoInput.focus();
+
+    // Crear una promesa para esperar la entrada del código
+    const codigo = await new Promise((resolve) => {
+        codigoInput.onkeypress = async function(e) {
+            if (e.key === 'Enter') {
+                const codigo = codigoInput.value;
+                modal.style.display = 'none';
+                resolve(codigo);
+            }
+        };
+    });
+
+    if (!codigo) return;
+
+    try {
+        const response = await fetch('/api/estudiante', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ nombre, codigo })
+        });
+        
+        const lista = await response.json();
+        mostrarLista(lista);
+        nombreInput.value = '';
+        nombreInput.focus();
+    } catch (error) {
+        console.error('Error al añadir estudiante:', error);
+    }
+}
+
+
+
+// Event listeners para cerrar el modal
+document.getElementById('codigoModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        this.style.display = 'none';
+    }
+});
+
+// Añadir listener para las teclas ESC y 'q'
+document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('codigoModal');
+    if (modal.style.display === 'flex' && (e.key === 'Escape' || e.key.toLowerCase() === 'q')) {
+        modal.style.display = 'none';
+    }
+});
+
+
+
+
+
+
+
+
+
+
+        // Funciones de login
+        function toggleLoginForm() {
+            const form = document.getElementById('loginForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        async function login() {
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    profesorToken = data.token;
+                    document.body.classList.add('profesor-activo');
+                    document.getElementById('loginForm').style.display = 'none';
+                    document.getElementById('botonLogin').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error en login:', error);
+            }
+        }
+
+        // Función para atender estudiante
+        async function atenderEstudiante(id) {
+            if (!profesorToken) return;
+
+            try {
+                const response = await fetch(`/api/estudiante/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${profesorToken}`
+                    }
+                });
+                
+                const lista = await response.json();
+                mostrarLista(lista);
+            } catch (error) {
+                console.error('Error al atender estudiante:', error);
+            }
+        }
+
+        // Actualizar lista cada 5 segundos
+        setInterval(actualizarLista, 5000);
+
+        // Cargar lista inicial
+        actualizarLista();
+
+        // Event listener para el Enter en el campo de nombre
+document.getElementById('nombreEstudiante').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        agregarEstudiante();
+    }
+});
+    </script>
+</body>
+</html>

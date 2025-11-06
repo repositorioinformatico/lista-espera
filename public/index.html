@@ -10,134 +10,284 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
         }
         .estudiante-item {
-            padding: 10px;
-            margin: 5px 0;
-            background-color: #f8f9fa;
-            border-radius: 4px;
+            padding: 15px;
+            margin: 8px 0;
+            background-color: #fff;
+            border-radius: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .estudiante-info {
+            flex-grow: 1;
+        }
+        .estudiante-nombre {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+        }
+        .estudiante-tiempo {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 4px;
         }
         .boton-atender {
             background-color: #dc3545;
             color: white;
             border: none;
-            padding: 5px 10px;
+            padding: 8px 16px;
             border-radius: 4px;
             cursor: pointer;
             display: none;
+            transition: background-color 0.3s;
+        }
+        .boton-atender:hover {
+            background-color: #c82333;
         }
         .profesor-activo .boton-atender {
             display: inline-block;
         }
+        .boton-limpiar-lista {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+            display: none;
+        }
+        .profesor-activo .boton-limpiar-lista {
+            display: inline-block;
+        }
+        .boton-limpiar-lista:hover {
+            background-color: #ff5252;
+        }
         #loginForm {
             margin: 10px 0;
-            padding: 10px;
+            padding: 15px;
             border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        #botonLogin {
-            margin-top: 20px; 
-            display: block;   
+        #botonLogin, #botonLogout {
+            margin-top: 20px;
+            display: block;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
         }
-        select {
-            padding: 8px;
+        #botonLogin:hover, #botonLogout:hover {
+            background-color: #0056b3;
+        }
+        #botonLogout {
+            display: none;
+            background-color: #6c757d;
+        }
+        .profesor-activo #botonLogout {
+            display: inline-block;
+        }
+        #botonLogout:hover {
+            background-color: #5a6268;
+        }
+        select, input[type="password"] {
+            padding: 10px;
             margin: 5px;
             border: 1px solid #ddd;
             border-radius: 4px;
             width: 200px;
         }
-        select:focus {
+        select:focus, input:focus {
             outline: none;
             border-color: #3498db;
         }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
         .modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-.modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.modal-content input {
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    width: 200px;
-}
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+        }
+        .modal-content input {
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+        }
+        .alert {
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 4px;
+            display: none;
+        }
+        .alert.show {
+            display: block;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        #formEstudiante {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .lista-vacia {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-style: italic;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
     </style>
 </head>
 <body>
     <h1>Lista de Espera</h1>
 
+    <!-- Alertas -->
+    <div id="alertContainer"></div>
+
     <!-- Formulario para añadir estudiantes -->
     <div id="formEstudiante">
-      <select id="nombreEstudiante" autofocus>
-    <option value="">Selecciona tu nombre</option>
-    <option value="1">Noelia</option>
-    <option value="2">Jesús</option>
-    <option value="3">Yaroslav</option>
-    <option value="4">JuanMi</option>
-    <option value="5">Andrea</option>
-    <option value="6">Yoel</option>
-    <option value="7">Sara</option>
-    <option value="8">Lucas G.</option>
-    <option value="9">Esther</option>
-    <option value="10">Mario</option>
-    <option value="11">Daria</option>
-    <option value="12">Yon</option>
-    <option value="13">Óscar</option>
-    <option value="14">Iván</option>
-    <option value="15">Izan</option>
-    <option value="16">Alejandro</option>
-    <option value="17">Kimberly</option>
-    <option value="18">Jaime</option>
-    <option value="19">Lucas R.</option>
-    <option value="20">Martin</option>
-    <option value="21">Ruben</option>
-    <option value="22">Mark</option>
-</select>
+        <h3>Apuntarse a la lista</h3>
+        <select id="nombreEstudiante" autofocus>
+            <option value="">Cargando alumnos...</option>
+        </select>
         <button onclick="agregarEstudiante()">Apuntarme</button>
     </div>
 
     <!-- Lista de estudiantes -->
-    <div id="listaEspera"></div>
+    <h3>En espera:</h3>
+    <div id="listaEspera" class="loading">Cargando...</div>
 
-    <!-- Formulario de Login -->
+    <!-- Controles del profesor -->
     <div style="margin-top: 20px">
-      <button onclick="toggleLoginForm()" id="botonLogin">Acceso Profesor</button>
+        <button onclick="toggleLoginForm()" id="botonLogin">Acceso Profesor</button>
+        <button onclick="logout()" id="botonLogout">Cerrar Sesión</button>
+        <button onclick="limpiarLista()" class="boton-limpiar-lista">Limpiar Lista Completa</button>
     </div>
 
-
+    <!-- Formulario de Login -->
     <div id="loginForm" style="display: none;">
+        <h4>Login Profesor</h4>
         <input type="password" id="password" placeholder="Contraseña">
         <button onclick="login()">Acceder</button>
     </div>
 
+    <!-- Modal para código personal -->
     <div id="codigoModal" class="modal-overlay">
-    <div class="modal-content">
-        <h3>Introduce tu código personal</h3>
-        <input type="password" id="codigoPersonal" placeholder="Tu código">
+        <div class="modal-content">
+            <h3>Introduce tu código personal</h3>
+            <input type="password" id="codigoPersonal" placeholder="Tu código">
+            <p style="font-size: 0.9em; color: #666;">Presiona Enter para confirmar o ESC/Q para cancelar</p>
+        </div>
     </div>
-</div>
+
     <script>
         // Estado global
         let profesorToken = null;
+
+        // Función para mostrar alertas
+        function mostrarAlerta(mensaje, tipo = 'info') {
+            const container = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${tipo} show`;
+            alert.textContent = mensaje;
+
+            container.appendChild(alert);
+
+            // Auto-ocultar después de 5 segundos
+            setTimeout(() => {
+                alert.classList.remove('show');
+                setTimeout(() => alert.remove(), 300);
+            }, 5000);
+        }
+
+        // Función para cargar lista de alumnos dinámicamente
+        async function cargarAlumnos() {
+            try {
+                const response = await fetch('/api/alumnos');
+                const alumnos = await response.json();
+
+                const select = document.getElementById('nombreEstudiante');
+                select.innerHTML = '<option value="">Selecciona tu nombre</option>';
+
+                alumnos.forEach(alumno => {
+                    const option = document.createElement('option');
+                    option.value = alumno.id;
+                    option.textContent = alumno.nombre;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error al cargar alumnos:', error);
+                mostrarAlerta('Error al cargar la lista de alumnos', 'error');
+            }
+        }
+
+        // Función para formatear timestamp a hora local
+        function formatearHora(timestamp) {
+            const fecha = new Date(timestamp);
+            return fecha.toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
 
         // Función para obtener y mostrar la lista
         async function actualizarLista() {
@@ -147,108 +297,126 @@
                 mostrarLista(lista);
             } catch (error) {
                 console.error('Error al obtener la lista:', error);
+                mostrarAlerta('Error al actualizar la lista', 'error');
             }
         }
 
-        // Función para mostrar la lista en el DOM
+        // Función para mostrar la lista en el DOM (evitando XSS con textContent)
         function mostrarLista(lista) {
             const listaElement = document.getElementById('listaEspera');
             listaElement.innerHTML = '';
-            
-            lista.forEach(estudiante => {
+
+            if (lista.length === 0) {
+                const vacio = document.createElement('div');
+                vacio.className = 'lista-vacia';
+                vacio.textContent = 'No hay nadie en la lista de espera';
+                listaElement.appendChild(vacio);
+                return;
+            }
+
+            lista.forEach((estudiante, index) => {
                 const item = document.createElement('div');
                 item.className = 'estudiante-item';
-                item.innerHTML = `
-                    <span>${estudiante.nombre} (${estudiante.tiempo})</span>
-                    <button 
-                        class="boton-atender" 
-                        onclick="atenderEstudiante(${estudiante.id})">
-                        Atendido
-                    </button>
-                `;
+
+                // Crear elementos de forma segura usando textContent
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'estudiante-info';
+
+                const nombreSpan = document.createElement('div');
+                nombreSpan.className = 'estudiante-nombre';
+                nombreSpan.textContent = `${index + 1}. ${estudiante.nombre}`;
+
+                const tiempoSpan = document.createElement('div');
+                tiempoSpan.className = 'estudiante-tiempo';
+                // Usar timestamp del cliente para zona horaria correcta
+                tiempoSpan.textContent = formatearHora(estudiante.timestamp);
+
+                infoDiv.appendChild(nombreSpan);
+                infoDiv.appendChild(tiempoSpan);
+
+                const botonAtender = document.createElement('button');
+                botonAtender.className = 'boton-atender';
+                botonAtender.textContent = 'Atendido';
+                botonAtender.onclick = () => atenderEstudiante(estudiante.id);
+
+                item.appendChild(infoDiv);
+                item.appendChild(botonAtender);
                 listaElement.appendChild(item);
             });
         }
 
+        // Función para agregar estudiante
+        async function agregarEstudiante() {
+            const nombreInput = document.getElementById('nombreEstudiante');
+            const nombre = nombreInput.value.trim();
 
-
-
-
-
-
-
-
-
-
-async function agregarEstudiante() {
-    const nombreInput = document.getElementById('nombreEstudiante');
-    const nombre = nombreInput.value.trim();
-    
-    if (!nombre) return;
-
-    // Mostrar el modal
-    const modal = document.getElementById('codigoModal');
-    const codigoInput = document.getElementById('codigoPersonal');
-    modal.style.display = 'flex';
-    codigoInput.value = '';
-    codigoInput.focus();
-
-    // Crear una promesa para esperar la entrada del código
-    const codigo = await new Promise((resolve) => {
-        codigoInput.onkeypress = async function(e) {
-            if (e.key === 'Enter') {
-                const codigo = codigoInput.value;
-                modal.style.display = 'none';
-                resolve(codigo);
+            if (!nombre) {
+                mostrarAlerta('Por favor, selecciona tu nombre', 'error');
+                return;
             }
-        };
-    });
 
-    if (!codigo) return;
+            // Mostrar el modal
+            const modal = document.getElementById('codigoModal');
+            const codigoInput = document.getElementById('codigoPersonal');
+            modal.style.display = 'flex';
+            codigoInput.value = '';
+            codigoInput.focus();
 
-    try {
-        const response = await fetch('/api/estudiante', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ nombre, codigo })
+            // Crear una promesa para esperar la entrada del código
+            const codigo = await new Promise((resolve) => {
+                codigoInput.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        const codigo = codigoInput.value;
+                        modal.style.display = 'none';
+                        resolve(codigo);
+                    }
+                };
+            });
+
+            if (!codigo) {
+                mostrarAlerta('Código no introducido', 'info');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/estudiante', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ nombre, codigo })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarAlerta(data.message || 'Añadido a la lista correctamente', 'success');
+                    mostrarLista(data.lista);
+                    nombreInput.value = '';
+                    nombreInput.focus();
+                } else {
+                    mostrarAlerta(data.message || 'Error al añadirse a la lista', 'error');
+                }
+            } catch (error) {
+                console.error('Error al añadir estudiante:', error);
+                mostrarAlerta('Error de conexión al servidor', 'error');
+            }
+        }
+
+        // Event listeners para cerrar el modal
+        document.getElementById('codigoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
         });
-        
-        const lista = await response.json();
-        mostrarLista(lista);
-        nombreInput.value = '';
-        nombreInput.focus();
-    } catch (error) {
-        console.error('Error al añadir estudiante:', error);
-    }
-}
 
-
-
-// Event listeners para cerrar el modal
-document.getElementById('codigoModal').addEventListener('click', function(e) {
-    if (e.target === this) {
-        this.style.display = 'none';
-    }
-});
-
-// Añadir listener para las teclas ESC y 'q'
-document.addEventListener('keydown', function(e) {
-    const modal = document.getElementById('codigoModal');
-    if (modal.style.display === 'flex' && (e.key === 'Escape' || e.key.toLowerCase() === 'q')) {
-        modal.style.display = 'none';
-    }
-});
-
-
-
-
-
-
-
-
-
+        // Añadir listener para las teclas ESC y 'q'
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('codigoModal');
+            if (modal.style.display === 'flex' && (e.key === 'Escape' || e.key.toLowerCase() === 'q')) {
+                modal.style.display = 'none';
+            }
+        });
 
         // Funciones de login
         function toggleLoginForm() {
@@ -258,7 +426,12 @@ document.addEventListener('keydown', function(e) {
 
         async function login() {
             const password = document.getElementById('password').value;
-            
+
+            if (!password) {
+                mostrarAlerta('Por favor, introduce la contraseña', 'error');
+                return;
+            }
+
             try {
                 const response = await fetch('/api/login', {
                     method: 'POST',
@@ -267,17 +440,43 @@ document.addEventListener('keydown', function(e) {
                     },
                     body: JSON.stringify({ password })
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (data.success) {
                     profesorToken = data.token;
                     document.body.classList.add('profesor-activo');
                     document.getElementById('loginForm').style.display = 'none';
                     document.getElementById('botonLogin').style.display = 'none';
+                    document.getElementById('password').value = '';
+                    mostrarAlerta('Login exitoso', 'success');
+                } else {
+                    mostrarAlerta(data.message || 'Contraseña incorrecta', 'error');
                 }
             } catch (error) {
                 console.error('Error en login:', error);
+                mostrarAlerta('Error de conexión al servidor', 'error');
+            }
+        }
+
+        // Función para cerrar sesión
+        async function logout() {
+            if (!profesorToken) return;
+
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${profesorToken}`
+                    }
+                });
+
+                profesorToken = null;
+                document.body.classList.remove('profesor-activo');
+                document.getElementById('botonLogin').style.display = 'block';
+                mostrarAlerta('Sesión cerrada', 'info');
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
             }
         }
 
@@ -292,26 +491,71 @@ document.addEventListener('keydown', function(e) {
                         'Authorization': `Bearer ${profesorToken}`
                     }
                 });
-                
-                const lista = await response.json();
-                mostrarLista(lista);
+
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarLista(data.lista);
+                    mostrarAlerta(data.message || 'Estudiante atendido', 'success');
+                } else {
+                    mostrarAlerta(data.message || 'Error al atender estudiante', 'error');
+                }
             } catch (error) {
                 console.error('Error al atender estudiante:', error);
+                mostrarAlerta('Error de conexión al servidor', 'error');
+            }
+        }
+
+        // Función para limpiar lista completa
+        async function limpiarLista() {
+            if (!profesorToken) return;
+
+            if (!confirm('¿Estás seguro de que quieres limpiar toda la lista?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/lista', {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${profesorToken}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarLista(data.lista);
+                    mostrarAlerta('Lista limpiada completamente', 'success');
+                } else {
+                    mostrarAlerta(data.message || 'Error al limpiar la lista', 'error');
+                }
+            } catch (error) {
+                console.error('Error al limpiar lista:', error);
+                mostrarAlerta('Error de conexión al servidor', 'error');
             }
         }
 
         // Actualizar lista cada 5 segundos
         setInterval(actualizarLista, 5000);
 
-        // Cargar lista inicial
-        actualizarLista();
-
         // Event listener para el Enter en el campo de nombre
-document.getElementById('nombreEstudiante').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-        agregarEstudiante();
-    }
-});
+        document.getElementById('nombreEstudiante').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                agregarEstudiante();
+            }
+        });
+
+        // Event listener para el Enter en el campo de password
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // Cargar datos iniciales
+        cargarAlumnos();
+        actualizarLista();
     </script>
 </body>
 </html>

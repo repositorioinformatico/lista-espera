@@ -9,3 +9,9 @@ top_output_user.txt
 .claude/
 .env
 usuarios.json
+lista-espera.json
+
+# Logs
+*.log
+error.log
+combined.log
